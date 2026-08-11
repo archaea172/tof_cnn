@@ -1,0 +1,32 @@
+[project]
+name = "tof-cnn"
+version = "0.1.0"
+description = "MuJoCo multi-zone ToF dataset and CNN box-pursuit pipeline"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.1",
+    "mujoco>=3.11.0",
+    "onnx>=1.22.0",
+    "onnxruntime>=1.28.0",
+    "onnxscript>=0.7.1",
+    "torch>=2.13.0",
+    "tornado>=6.5.8",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+addopts = [
+    "-p", "no:launch_ros",
+    "-p", "no:launch_testing",
+    "-p", "no:ament_lint",
+    "-p", "no:ament_pep257",
+    "-p", "no:ament_copyright",
+    "-p", "no:ament_flake8",
+    "-p", "no:ament_xmllint",
+]

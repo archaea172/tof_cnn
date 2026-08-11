@@ -1,0 +1,53 @@
+{
+  "paths": {
+    "dataset": "artifacts/dataset",
+    "model": "artifacts/model",
+    "checkpoint": "artifacts/model/best.pt",
+    "onnx": "artifacts/model/onnx",
+    "evaluation": "artifacts/evaluation"
+  },
+  "dataset": {
+    "episodes": 200,
+    "history_frames": 4,
+    "seed": 2026,
+    "train_fraction": 0.7,
+    "validation_fraction": 0.15,
+    "command_linear_noise_std": 0.02,
+    "command_angular_noise_std": 0.05
+  },
+  "simulation": {
+    "physics_dt": 0.01,
+    "control_hz": 10.0,
+    "episode_seconds": 30.0,
+    "max_linear_speed": 0.4,
+    "max_angular_speed": 1.5,
+    "max_box_speed": 0.25,
+    "standoff_distance": 0.3
+  },
+  "training": {
+    "epochs": 30,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "angular_loss_weight": 4.0,
+    "seed": 2026,
+    "device": "auto",
+    "export_onnx": true,
+    "onnx_opset": 13,
+    "onnx_calibration_samples": 512,
+    "onnx_validation_samples": 0,
+    "onnx_closed_loop_episodes": 30
+  },
+  "onnx": {
+    "opset": 13,
+    "calibration_samples": 512,
+    "validation_samples": 0,
+    "closed_loop_episodes": 30,
+    "closed_loop_seed": 50000,
+    "seed": 2026
+  },
+  "evaluation": {
+    "episodes": 30,
+    "seed": 50000,
+    "distance_tolerance": 0.1
+  }
+}
